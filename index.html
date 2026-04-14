@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ageCalculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="container">
+    <h1 id="title">Age Calculator</h1>
+    <!-- <p>Enter your birth date:</p> -->
+    <input type="date" id="dob">
+    <br>
+
+    <button id="button" onclick="calculateAge()">Calculate</button>
+    <!-- <p id="age-Calculated">you are X years Y months old</p> -->
+     <h3 id="result"></h3>
+     <script>
+function calculateAge() {
+    let dob = document.getElementById("dob").value;
+
+    if (!dob) {
+        document.getElementById("result").innerText = "Please select your date of birth";
+        return;
+    }
+
+    let birthDate = new Date(dob);
+    let today = new Date();
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+    let month = today.getMonth() - birthDate.getMonth();
+
+    if (month < 0 || (month === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+    }
+
+    document.getElementById("result").innerText = "Your Age is: " + age + " years";
+}
+</script>
+</body>
+</html>
